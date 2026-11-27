@@ -6,7 +6,7 @@ nothing is exposed to the internet, backups get verified, and in the morning a d
 In Ukraine a home server first of all has to survive power outages. This one knows whether the grid is up
 and how long the backup battery will last. It switches off heavy loads and warns me about scheduled outages.
 
-> The configuration contains addresses and keys, so the repository is private. This page describes how it is built.
+> The configuration contains addresses and keys, so the working repository is private. This page describes how it is built.
 
 ![Pulse server dashboard](docs/screens/pulse-overview.png)
 
