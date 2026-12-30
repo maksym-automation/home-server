@@ -1,5 +1,7 @@
 # Home server: smart home, monitoring and backups
 
+**English** · [Українська](README.uk.md)
+
 My own home server, which I run the way I would run a small client's infrastructure. The configuration lives in git,
 nothing is exposed to the internet, backups get verified, and in the morning a dashboard shows what changed overnight.
 
@@ -8,12 +10,14 @@ and how long the backup battery will last. It switches off heavy loads and warns
 
 > The configuration contains addresses and keys, so the working repository is private. This page describes how it is built.
 
-![Pulse server dashboard](docs/screens/pulse-overview.png)
+![HQ: the hardware of the house as a live 3D scene](docs/screens/hq-overview.png)
+
+*All screenshots on this page use demo data. Device brands and the home security equipment are left out of the screenshots.*
 
 ## What runs on it
 
-- **Home Assistant** (lights, climate, boiler, sockets, sensors, camera) with Zigbee2MQTT and a Mosquitto broker.
-- **Pulse**, my own dashboard for the server and its security (screenshot above).
+- **Home Assistant** (lights, climate, boiler, sockets, sensors) with Zigbee2MQTT and a Mosquitto broker.
+- **HQ**, my own dashboard for the server, its services and security (screenshot above).
 - **Bills**, a household billing app, and two small websites published through Cloudflare Tunnel.
 - Monitoring and container management; a NAS for backups.
 
@@ -40,7 +44,7 @@ Everything runs in Docker on a small Linux box. A wall-mounted tablet serves as 
 - There is a step-by-step restore guide, and I've tested it twice from scratch. Checksums matched and the restored configuration passed validation.
 - If the cloud upload fails, the next run catches up automatically.
 
-## Pulse: the dashboard
+## HQ: the dashboard
 
 One page that answers three questions: *Is everything safe? Is there anything I need to do? What changed?*
 
@@ -59,15 +63,24 @@ flowchart LR
 - During an internet outage checks are marked *not verified* instead of raising false alarms.
 - Plain Python with no third-party dependencies, SQLite and a read-only web UI.
 
-The next version of the UI is still in design. I drew several directions using one real day from the database. Two of them:
+### The house as a 3D scene
 
-**Time machine.** The whole day on one axis: every event is a spike on the "heartbeat" line, and below it are tracks for power, backup line, internet, server, Home Assistant and the website. Drag the time or tap an event, and the page shows the state of the house at that minute together with the chain of causes.
+The overview is a model of the real setup: batteries, router, server, NAS, laptop and phone, connected the way they are at home. Cables show where power and data flow, and each label shows the current state.
+Choosing a section moves the camera to the device it is about.
 
-![Pulse: time machine](docs/design/pulse-time-machine.png)
+**Inside the server.** The lid lifts, and every container is a block. The taller the block, the more memory it uses.
 
-**Dark cockpit**, the idea taken from aircraft panels. 24 lamps: a dark lamp means everything is fine, and only what needs attention lights up.
+![Containers inside the server](docs/screens/hq-server.png)
 
-![Pulse: dark cockpit](docs/design/pulse-cockpit.png)
+**Power outage.** The scene shows what is still running and on which battery. The state can be previewed at any time, without waiting for a real outage.
+
+![Power outage view](docs/screens/hq-outage.png)
+
+On a phone the scene and the list scroll together. If the browser has no WebGL, the same data is shown as plain lists.
+
+<img src="docs/screens/hq-phone.png" alt="HQ on a phone" width="300">
+
+The scene is written with three.js: the models are built in code from the real dimensions, with no downloaded assets. A few are scaled so that everything fits one frame.
 
 ## Dashboards: one design system for the whole house
 
@@ -79,12 +92,12 @@ Seven components are built from these tokens. Every new dashboard or integration
 
 ![Components](docs/design/components.png)
 
-Every card starts as several variants drawn on real data from the house, and only one goes into Home Assistant.
+Every card starts as several variants, and only one goes into Home Assistant.
 For example, the energy card on the home screen: the old one repeated the Energy page, so three directions were compared, and "what is happening now" won.
 
 ![Energy card variants](docs/design/energy-card-variants.png)
 
-The air quality card was tried in four forms on a day of real sensor data; the plain scale was chosen.
+The air quality card was tried in four forms; the plain scale was chosen.
 
 ![Air quality card variants](docs/design/air-card-variants.png)
 
@@ -100,4 +113,4 @@ Here is the Energy page on the wall tablet, built only from these components.
 
 ## Stack
 
-Linux · Docker · Home Assistant · Zigbee2MQTT · MQTT · Python · SQLite · JavaScript · Cloudflare Tunnel · rclone · NAS
+Linux · Docker · Home Assistant · Zigbee2MQTT · MQTT · Python · SQLite · JavaScript · three.js · Cloudflare Tunnel · rclone · NAS
