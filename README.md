@@ -23,9 +23,41 @@ and how long the backup battery will last. It switches off heavy loads and warns
 
 Everything runs in Docker on a small Linux box. A wall-mounted tablet serves as the home control panel.
 
+## The flat as a live 3D plan
+
+One of the Home Assistant screens is a 3D model of the flat. Lights, temperatures and power draw are live states, and each kind of data is a layer that can be switched on or off: rooms, lights, climate, plants, devices, energy, automation.
+
+![3D plan of the flat with climate and energy layers](docs/screens/flat-3d.png)
+
+*The interface is in Ukrainian; for these screenshots it is translated into English, the plan is mirrored and the data is made up.*
+
+**Tap a device to see its rules.** The panel shows the power draw, today's hours and the automations behind the device, each with its own switch.
+Here the water heater is off, and the panel says why: it is waiting for the washer.
+
+![Water heater panel with its automations](docs/screens/flat-rule.png)
+
+On a phone the plan stands upright, and the device panel slides up from the bottom.
+
+<p>
+  <img src="docs/screens/flat-phone.png" alt="3D plan on a phone with the climate layer" width="300">
+  <img src="docs/screens/flat-phone-rule.png" alt="Water heater panel on a phone" width="300">
+</p>
+
+### Planning around outages
+
+The Energy page puts the outage schedule next to what is running now. It answers practical questions: will the wash finish before the power goes off, how long will the battery last, which sockets keep working.
+
+![Energy page: outage schedule, battery forecast, what fits before the outage](docs/screens/energy-planner.png)
+
+The same rules work without anyone looking at the screen:
+
+- The power goes off: the water heater is switched off and stays off. When the power returns, it goes back to its previous state.
+- The washer starts: the water heater pauses, then resumes when the wash is done.
+- If I do need hot water during an outage, a button in the phone notification overrides the rule until the power is back.
+
 ## Configuration as code
 
-- 21 Home Assistant packages, 27 automations, 6 dashboards and 12 custom Lovelace cards (JavaScript), all in git.
+- 25 Home Assistant packages, more than 60 automations and 16 custom Lovelace cards (JavaScript), all in git.
 - A small design system for the dashboards: colour tokens, semantic colours, spacing, typography, 44 px touch targets.
   Each dashboard is checked on a tablet and on a 390 px phone screen before it is considered done.
 - Scripts that deploy dashboards and reload configuration through the Home Assistant WebSocket API, without clicking through the UI.
@@ -101,7 +133,7 @@ The air quality card was tried in four forms; the plain scale was chosen.
 
 ![Air quality card variants](docs/design/air-card-variants.png)
 
-Here is the Energy page on the wall tablet, built only from these components.
+This is the first Energy page built only from these components. The outage planner shown above has since replaced it.
 
 ![Energy dashboard](docs/design/energy-dashboard.png)
 
